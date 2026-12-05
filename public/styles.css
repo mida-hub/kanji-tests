@@ -1,0 +1,812 @@
+/* =========================================================
+   App Layout & Editor UI
+   ========================================================= */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --border: #d9e0e8;
+  --text: #1f2937;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --print: #0f766e;
+  --print-hover: #115e59;
+  --danger: #dc2626;
+  --radius: 10px;
+  --sheet-font: "YuKyokasho", "UD Digi Kyokasho N-R", "Klee", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Top Bar */
+.topbar {
+  height: 56px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.test-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#test-select {
+  min-width: 220px;
+  max-width: 320px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.save-status {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.save-status.dirty {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.save-status.saved {
+  color: #15803d;
+}
+
+/* Buttons */
+.btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-print {
+  background: var(--print);
+  color: #fff;
+}
+.btn-print:hover { background: var(--print-hover); }
+
+.btn-secondary {
+  background: #eef2ff;
+  color: #1e40af;
+  border-color: #c7d2fe;
+}
+.btn-secondary:hover { background: #e0e7ff; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-ghost:hover { background: #f1f5f9; }
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border-color: #fecaca;
+}
+.btn-danger-ghost:hover { background: #fef2f2; }
+
+/* Workspace Split */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(380px, 460px) 1fr;
+  height: calc(100vh - 56px);
+  overflow: hidden;
+}
+
+/* Editor Panel */
+.editor-panel {
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-scroll {
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hint code {
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #0f172a;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+/* Question Cards */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.q-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.q-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.q-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.q-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover { background: #e2e8f0; }
+.icon-btn.danger:hover { background: #fee2e2; color: var(--danger); border-color: #fca5a5; }
+
+.q-meta-row {
+  display: grid;
+  grid-template-columns: 64px 104px 1fr;
+  gap: 8px;
+}
+
+.q-meta-row-writing {
+  display: grid;
+  grid-template-columns: 64px 86px 1fr;
+  gap: 8px;
+}
+
+.empty-note {
+  text-align: center;
+  padding: 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* =========================================================
+   Preview Panel & Vertical-Writing School Test Sheet
+   ========================================================= */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #dde3ec;
+}
+
+.preview-toolbar {
+  padding: 8px 16px;
+  background: #eef2f6;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #334155;
+}
+
+.toolbar-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.toolbar-group select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12.5px;
+}
+
+.checkbox-label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.preview-stage {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.test-sheets {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.page-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  margin: 0 0 -16px 2px;
+}
+
+/* Actual A4 Paper Sheet */
+.test-sheet {
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--sheet-font);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 10mm 11mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5mm;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.test-sheets.orientation-landscape .test-sheet {
+  min-width: 277mm;
+  min-height: 190mm;
+}
+
+.test-sheets.orientation-portrait .test-sheet {
+  min-width: 190mm;
+  min-height: 277mm;
+}
+
+.test-sheets.size-sm .test-sheet { font-size: 14px; }
+.test-sheets.size-md .test-sheet { font-size: 17px; }
+.test-sheets.size-lg .test-sheet { font-size: 20px; }
+
+/* Sheet Header (Rightmost two columns in vertical-rl) */
+.sheet-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding-left: 5mm;
+  border-left: 1.5px solid #222;
+  gap: 3.5mm;
+  flex-shrink: 0;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sheet-grade {
+  font-size: 0.85em;
+  color: #333;
+  padding: 4px 2px;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sheet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5mm;
+  font-size: 0.95em;
+}
+
+.date-blank {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1em;
+  color: #222;
+  padding-block: 6px;
+  padding-inline: 2mm 4mm;
+  inline-size: 48mm;
+  block-size: 13mm;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.date-space {
+  flex: 1 1 0;
+}
+
+.name-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 6px;
+  inline-size: 86mm;
+  block-size: 14mm;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.name-label {
+  font-size: 0.9em;
+  color: #333;
+}
+
+/* Sections inside the vertical sheet */
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.sheet-section + .sheet-section {
+  padding-right: 3.5mm;
+  border-right: 1px dashed #aaa;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 0.98em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.section-questions {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 2.5mm 4mm;
+  align-content: flex-start;
+}
+
+/* Individual Question Column */
+.sheet-question {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 2.7;
+}
+
+.sheet-question-reading .q-num {
+  margin-bottom: 0.45em;
+}
+
+.sheet-question-writing {
+  padding-right: 0.9em;
+}
+
+.q-num {
+  font-weight: 700;
+  font-size: 0.95em;
+  text-combine-upright: all;
+  -webkit-text-combine: horizontal;
+  flex-shrink: 0;
+}
+
+.q-text {
+  margin: 0;
+}
+
+.q-text-writing {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.q-text-writing .q-segment {
+  display: inline-block;
+  line-height: 1.1;
+}
+
+/* Inline furigana {漢字|かんじ} */
+ruby.inline-ruby rt {
+  font-size: 0.52em;
+  letter-spacing: 0.02em;
+}
+
+/* Reading Target: Sideline on right + Vertical parentheses ( ) on right */
+ruby.reading-target {
+  ruby-position: over;
+}
+
+ruby.reading-target .reading-base {
+  display: inline-block;
+  border-right: 1.8px solid #111;
+  padding-right: 3px;
+  font-weight: 600;
+}
+
+ruby.reading-target rt.reading-box-rt {
+  font-size: 1em;
+}
+
+.reading-parens {
+  position: relative;
+  left: 0.45em;
+  display: inline-block;
+  inline-size: var(--reading-box-len, 3.6em);
+  block-size: 1.5em;
+  border-top: 1.6px solid #222;
+  border-bottom: 1.6px solid #222;
+  border-radius: 50% / 7px;
+  vertical-align: middle;
+}
+
+/* Writing Target: Center-aligned Crosshair Kanji Squares + Reading Prompt on right */
+.writing-target {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  margin: 4px 0;
+}
+
+.writing-prompt {
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.74em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: #111;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kanji-boxes {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  line-height: 0;
+}
+
+.kanji-box {
+  position: relative;
+  display: block;
+  width: 2.35em;
+  height: 2.35em;
+  border: 1.3px solid #222;
+  background: #fff;
+  margin-top: -1.3px;
+}
+
+.kanji-box:first-child {
+  margin-top: 0;
+}
+
+.test-sheets.show-crosshair .kanji-box::before,
+.test-sheets.show-crosshair .kanji-box::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.test-sheets.show-crosshair .kanji-box::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 0.8px dashed #b8c0cc;
+}
+
+.test-sheets.show-crosshair .kanji-box::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 0.8px dashed #b8c0cc;
+}
+
+.sheet-empty {
+  color: #666;
+  font-size: 0.95em;
+  margin: auto;
+}
+
+/* =========================================================
+   Modal
+   ========================================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal-content {
+  position: relative;
+  width: min(680px, 92vw);
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+#json-textarea {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* =========================================================
+   Responsive (Narrower screens)
+   ========================================================= */
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .editor-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* =========================================================
+   Print Styles (テスト用紙のみをA4に綺麗に印刷)
+   ========================================================= */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace,
+  .preview-panel,
+  .preview-stage,
+  .test-sheets {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .test-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 4mm 5mm !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .test-sheet:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .sheet-question {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

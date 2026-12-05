@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-05-sample",
+  "title": "かんじテスト（山・川・森・林）",
+  "grade": "小学1〜2年生",
+  "createdAt": "2026-12-05",
+  "kanjiList": ["山", "川", "森", "林"],
+  "readingQuestions": [
+    {
+      "kanji": "山",
+      "readingType": "訓読み",
+      "sentence": "とおくに たかい【山】が みえる。",
+      "answer": "やま"
+    },
+    {
+      "kanji": "山",
+      "readingType": "音読み",
+      "sentence": "ふじさんは にほんで いちばん たかい【火山】だ。",
+      "answer": "かざん"
+    },
+    {
+      "kanji": "川",
+      "readingType": "訓読み",
+      "sentence": "きれいな【川】で さかなを さがした。",
+      "answer": "かわ"
+    },
+    {
+      "kanji": "川",
+      "readingType": "音読み",
+      "sentence": "ちずで おおきな【河川】の ながれを しらべる。",
+      "answer": "かせん"
+    },
+    {
+      "kanji": "森",
+      "readingType": "訓読み",
+      "sentence": "ふかい【森】の なかから とりの こえが きこえる。",
+      "answer": "もり"
+    },
+    {
+      "kanji": "森",
+      "readingType": "音読み",
+      "sentence": "みどり ゆたかな【森林】を たいせつに しよう。",
+      "answer": "しんりん"
+    },
+    {
+      "kanji": "林",
+      "readingType": "訓読み",
+      "sentence": "いえの うらに ひろい【林】が ある。",
+      "answer": "はやし"
+    },
+    {
+      "kanji": "林",
+      "readingType": "音読み",
+      "sentence": "みんなで【植林】の かつどうに さんかする。",
+      "answer": "しょくりん"
+    }
+  ],
+  "writingQuestions": [
+    {
+      "kanji": "山",
+      "sentence": "やすみの ひに かぞくで【やま】に のぼった。",
+      "answer": "山",
+      "boxCount": 1
+    },
+    {
+      "kanji": "川",
+      "sentence": "はしの うえから【かわ】の みずを みた。",
+      "answer": "川",
+      "boxCount": 1
+    },
+    {
+      "kanji": "森",
+      "sentence": "おおきな きが たくさん ある【もり】を あるく。",
+      "answer": "森",
+      "boxCount": 1
+    },
+    {
+      "kanji": "林",
+      "sentence": "たけの【はやし】で たけのこを みつけた。",
+      "answer": "林",
+      "boxCount": 1
+    }
+  ]
+}

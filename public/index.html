@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>かんじテスト作成・印刷ツール</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style id="dynamic-page-style">
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <h1 class="app-title">かんじテスト</h1>
+      <div class="test-selector-wrap">
+        <select id="test-select" aria-label="テストを選択"></select>
+        <button id="btn-reload" class="btn btn-ghost" title="tests/フォルダを再読み込み">再読み込み</button>
+        <button id="btn-new" class="btn btn-secondary">＋ 新規作成</button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="save-status" class="save-status">読み込み中...</span>
+      <button id="btn-json" class="btn btn-ghost" title="JSONのコピー・貼り付け">JSON入出力</button>
+      <button id="btn-save" class="btn btn-primary">保存</button>
+      <button id="btn-print" class="btn btn-print">印刷する</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左側: 編集パネル -->
+    <section class="editor-panel no-print" aria-label="テスト編集">
+      <div class="editor-scroll">
+        <div class="card">
+          <div class="card-header">
+            <h2>基本情報</h2>
+            <button id="btn-delete" class="btn btn-danger-ghost btn-sm">このテストを削除</button>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>テストのタイトル</span>
+              <input id="input-title" type="text" placeholder="例: かんじテスト（山・川・森・林）">
+            </label>
+            <div class="form-row-2">
+              <label class="field">
+                <span>学年（メモ用）</span>
+                <input id="input-grade" type="text" placeholder="例: 小学2年生">
+              </label>
+              <label class="field">
+                <span>作成日</span>
+                <input id="input-date" type="date">
+              </label>
+            </div>
+            <label class="field">
+              <span>対象の漢字（スペースまたはカンマ区切り）</span>
+              <input id="input-kanji-list" type="text" placeholder="例: 山 川 森 林">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>一、読み問題（音読み・訓読み）</h2>
+              <p class="hint">読みを問う漢字を <code>【山】</code> のように囲みます。他の漢字のふりがなは <code>{漢字|かんじ}</code> で書けます。</p>
+            </div>
+            <button id="btn-add-reading" class="btn btn-secondary btn-sm">＋ 問題を追加</button>
+          </div>
+          <div id="reading-list" class="question-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>二、書き取り問題</h2>
+              <p class="hint">漢字で書かせる読みを <code>【やま】</code> のように囲みます。マス数が解答欄の数になります。</p>
+            </div>
+            <button id="btn-add-writing" class="btn btn-secondary btn-sm">＋ 問題を追加</button>
+          </div>
+          <div id="writing-list" class="question-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側: 印刷プレビュー -->
+    <section class="preview-panel" aria-label="印刷プレビュー">
+      <div class="preview-toolbar no-print">
+        <div class="toolbar-group">
+          <label>
+            用紙向き
+            <select id="opt-orientation">
+              <option value="landscape" selected>A4 横（おすすめ）</option>
+              <option value="portrait">A4 縦</option>
+            </select>
+          </label>
+          <label>
+            文字サイズ
+            <select id="opt-fontsize">
+              <option value="sm">小（問題が多いとき）</option>
+              <option value="md" selected>中（標準）</option>
+              <option value="lg">大（低学年向け）</option>
+            </select>
+          </label>
+          <label class="checkbox-label">
+            <input id="opt-crosshair" type="checkbox" checked>
+            マス目に十字線
+          </label>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div id="test-sheets" class="test-sheets orientation-landscape size-md show-crosshair">
+          <!-- JSで縦書きテスト用紙（1枚目: よみ / 2枚目: かきとり）を描画 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JSON入出力モーダル -->
+  <div id="json-modal" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="json-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="json-modal-title">JSONのコピー・貼り付け</h2>
+        <button id="btn-json-close" class="btn btn-ghost btn-sm">閉じる</button>
+      </div>
+      <p class="hint">agy との会話で出力された JSON をそのまま貼り付けて反映することもできます。</p>
+      <textarea id="json-textarea" rows="18" spellcheck="false"></textarea>
+      <div id="json-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button id="btn-json-copy" class="btn btn-secondary">JSONをコピー</button>
+        <button id="btn-json-apply" class="btn btn-primary">このJSONを反映</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

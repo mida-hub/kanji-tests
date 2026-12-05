@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KanjiTest",
+  "description": "子供向け漢字テスト（読み：音読み・訓読み、書き取り）のデータ定義",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "createdAt",
+    "kanjiList",
+    "readingQuestions",
+    "writingQuestions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "ファイル名にも使われる一意なID（例: 2026-12-05-yama-kawa）"
+    },
+    "title": {
+      "type": "string",
+      "description": "テスト用紙に表示されるタイトル（例: かんじテスト）"
+    },
+    "grade": {
+      "type": "string",
+      "description": "対象学年（例: 小学2年生）"
+    },
+    "createdAt": {
+      "type": "string",
+      "description": "作成日（YYYY-MM-DD）"
+    },
+    "kanjiList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "description": "出題対象として指定された漢字の配列"
+    },
+    "readingQuestions": {
+      "type": "array",
+      "description": "音読み・訓読みの読み問題リスト",
+      "items": {
+        "type": "object",
+        "required": ["kanji", "readingType", "sentence", "answer"],
+        "properties": {
+          "kanji": {
+            "type": "string",
+            "description": "対象の漢字1文字"
+          },
+          "readingType": {
+            "type": "string",
+            "enum": ["音読み", "訓読み"],
+            "description": "音読みか訓読みか"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "問題文。読みを問う漢字（または熟語）を【】で囲む。他の漢字にふりがなを振る場合は {漢字|ふりがな} 記法を使う。"
+          },
+          "answer": {
+            "type": "string",
+            "description": "正解のひらがな読み（編集時の参考用。印刷時は非表示）"
+          }
+        }
+      }
+    },
+    "writingQuestions": {
+      "type": "array",
+      "description": "漢字の書き取り問題リスト",
+      "items": {
+        "type": "object",
+        "required": ["kanji", "sentence", "answer", "boxCount"],
+        "properties": {
+          "kanji": {
+            "type": "string",
+            "description": "対象の漢字1文字"
+          },
+          "sentence": {
+            "type": "string",
+            "description": "問題文。漢字で書かせる箇所の読み（ひらがな・カタカナ）を【】で囲む。他の漢字にふりがなを振る場合は {漢字|ふりがな} 記法を使う。"
+          },
+          "answer": {
+            "type": "string",
+            "description": "正解の漢字（編集時の参考用。印刷時は非表示）"
+          },
+          "boxCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "解答欄のマス目の数（通常は answer の文字数）"
+          }
+        }
+      }
+    }
+  }
+}
